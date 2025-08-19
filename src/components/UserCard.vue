@@ -20,26 +20,22 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, computed } from 'vue'
 
-interface Props {
-  user: {
-    username: string
-    theme: string
-  }
-  isPremium?: boolean
-}
 
-const props = withDefaults(defineProps<Props>(), {
-  isPremium: false
+const props = defineProps({
+  user: {
+    type: Object,
+    required: true
+  },
+  isPremium: {
+    type: Boolean,
+    default: false
+  }
 })
 
-const emit = defineEmits<{
-  'update-username': [name: string]
-  'send-message': [content: string]
-  'toggle-premium': []
-}>()
+const emit = defineEmits(['update-username', 'send-message', 'toggle-premium'])
 
 const localName = ref(props.user.username)
 const message = ref('')

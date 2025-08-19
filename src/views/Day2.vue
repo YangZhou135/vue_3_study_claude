@@ -248,18 +248,12 @@ console.log(raw === state) // false</pre>
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, reactive, readonly, computed, toRefs, toRef } from 'vue'
 
 // 购物车示例
-interface CartItem {
-  id: number
-  name: string
-  price: number
-  quantity: number
-}
 
-const cartItems = reactive<CartItem[]>([
+const cartItems = reactive([
   { id: 1, name: 'Vue3教程', price: 99, quantity: 1 },
   { id: 2, name: 'TypeScript指南', price: 79, quantity: 2 },
   { id: 3, name: '前端工具包', price: 129, quantity: 0 }
@@ -276,7 +270,7 @@ const totalPrice = computed(() => {
 
 const averagePrice = computed({
   get: () => totalItems.value > 0 ? (totalPrice.value / totalItems.value).toFixed(2) : '0.00',
-  set: (newValue: string) => {
+  set: (newValue) => {
     console.log('设置平均价格:', newValue)
   }
 })
@@ -297,7 +291,7 @@ const userSettings = reactive({
 const tryModifyConfig = () => {
   // 这不会生效，控制台会有警告
   try {
-    (readonlyConfig as any).theme = 'light'
+    readonlyConfig.theme = 'light'
   } catch (error) {
     console.warn('Cannot modify readonly object')
   }

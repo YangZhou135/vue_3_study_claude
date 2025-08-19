@@ -57,9 +57,9 @@ export function useMouse() {
   const y = ref(0)
   const isMoving = ref(false)
   
-  let moveTimer: number
+  let moveTimer
   
-  const update = (event: MouseEvent) => {
+  const update = (event) => {
     x.value = event.pageX
     y.value = event.pageY
     isMoving.value = true
@@ -90,7 +90,7 @@ export function useNetwork() {
   
   const updateNetworkInfo = () => {
     isOnline.value = navigator.onLine
-    const connection = (navigator as any).connection
+    const connection = navigator.connection
     if (connection) {
       effectiveType.value = connection.effectiveType
       downlink.value = connection.downlink
@@ -343,7 +343,7 @@ await nextTick()
             <h3>调试技巧</h3>
             <div class="code-example">
 <pre>// 1. 使用app.config.globalProperties添加全局调试
-app.config.globalProperties.$debug = (data: any) => {
+app.config.globalProperties.$debug = (data) => {
   console.log('[DEBUG]', data)
 }
 
@@ -453,7 +453,7 @@ stop(runner)</pre>
   <div id="toast-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, computed, onMounted, nextTick, version as vueVersion } from 'vue'
 import { useMouse } from '@/composables/useMouse'
 import { useNetwork } from '@/composables/useNetwork'
@@ -499,7 +499,7 @@ const virtualListData = ref(
   }))
 )
 
-const listContainer = ref<HTMLElement>()
+const listContainer = ref()
 const itemHeight = 50
 const containerHeight = 300
 const visibleCount = Math.ceil(containerHeight / itemHeight) + 2
@@ -517,8 +517,8 @@ const visibleItems = computed(() => {
   }))
 })
 
-const handleScroll = (event: Event) => {
-  const target = event.target as HTMLElement
+const handleScroll = (event) => {
+  const target = event.target
   scrollTop.value = target.scrollTop
 }
 
@@ -563,7 +563,7 @@ const triggerPerformanceMark = () => {
   console.log(`🚀 计算耗时: ${measure.duration.toFixed(2)}ms`)
 }
 
-const updateMousePosition = (event: MouseEvent) => {
+const updateMousePosition = (event) => {
   // 这个方法会被鼠标追踪区域调用
 }
 

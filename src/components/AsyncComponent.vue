@@ -9,19 +9,19 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, onMounted } from 'vue'
 
-interface Props {
-  shouldError?: boolean
-}
 
-const props = withDefaults(defineProps<Props>(), {
-  shouldError: false
+const props = defineProps({
+  shouldError: {
+    type: Boolean,
+    default: false
+  }
 })
 
 // 模拟异步数据获取
-const fetchAsyncData = async (): Promise<string> => {
+const fetchAsyncData = async () => {
   // 如果shouldError为true，抛出错误
   if (props.shouldError) {
     throw new Error('模拟异步组件加载失败')
@@ -50,7 +50,7 @@ const currentTime = ref(new Date().toLocaleTimeString())
 const randomData = ref(asyncData)
 
 // 定时更新时间
-let timeInterval: number
+let timeInterval
 
 const refreshData = async () => {
   try {
@@ -58,7 +58,7 @@ const refreshData = async () => {
     const newData = await fetchAsyncData()
     randomData.value = newData
   } catch (error) {
-    randomData.value = '刷新失败: ' + (error as Error).message
+    randomData.value = '刷新失败: ' + error.message
   }
 }
 

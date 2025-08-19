@@ -6,7 +6,7 @@ import { useNotificationStore } from './notification'
 export const useCounterStore = defineStore('counter', () => {
   // state
   const count = ref(0)
-  const history = ref<Array<{ action: string, value: number, timestamp: Date }>>([])
+  const history = ref([])
   
   // getters
   const doubleCount = computed(() => count.value * 2)
@@ -21,7 +21,7 @@ export const useCounterStore = defineStore('counter', () => {
   const lastAction = computed(() => history.value[history.value.length - 1] || null)
   
   // 私有方法
-  const addToHistory = (action: string, value: number) => {
+  const addToHistory = (action, value) => {
     history.value.push({
       action,
       value,
@@ -56,8 +56,7 @@ export const useCounterStore = defineStore('counter', () => {
     }
   }
   
-  const incrementBy = (amount: number) => {
-    const oldValue = count.value
+  const incrementBy = (amount) => {
     count.value += amount
     addToHistory(`incrementBy(${amount})`, count.value)
     
@@ -67,13 +66,12 @@ export const useCounterStore = defineStore('counter', () => {
     }
   }
   
-  const decrementBy = (amount: number) => {
-    const oldValue = count.value
+  const decrementBy = (amount) => {
     count.value -= amount
     addToHistory(`decrementBy(${amount})`, count.value)
   }
   
-  const multiplyBy = (multiplier: number) => {
+  const multiplyBy = (multiplier) => {
     const oldValue = count.value
     count.value *= multiplier
     addToHistory(`multiplyBy(${multiplier})`, count.value)
@@ -82,7 +80,7 @@ export const useCounterStore = defineStore('counter', () => {
     notificationStore.addNotification(`计数从 ${oldValue} 乘以 ${multiplier} 变为 ${count.value}`, 'info')
   }
   
-  const divideBy = (divisor: number) => {
+  const divideBy = (divisor) => {
     if (divisor === 0) {
       const notificationStore = useNotificationStore()
       notificationStore.addNotification('不能除以零！', 'error')
@@ -105,7 +103,7 @@ export const useCounterStore = defineStore('counter', () => {
     }
   }
   
-  const setValue = (value: number) => {
+  const setValue = (value) => {
     count.value = value
     addToHistory(`setValue(${value})`, count.value)
   }
@@ -118,11 +116,11 @@ export const useCounterStore = defineStore('counter', () => {
   }
   
   // 异步action示例
-  const asyncIncrement = async (delay: number = 1000) => {
+  const asyncIncrement = async (delay = 1000) => {
     const notificationStore = useNotificationStore()
     notificationStore.addNotification(`${delay}ms后将自动增加...`, 'info')
     
-    return new Promise<void>((resolve) => {
+    return new Promise((resolve) => {
       setTimeout(() => {
         increment()
         notificationStore.addNotification('异步增加完成！', 'success')
@@ -132,7 +130,7 @@ export const useCounterStore = defineStore('counter', () => {
   }
   
   // 批量操作
-  const batchOperation = (operations: Array<{ type: string, value?: number }>) => {
+  const batchOperation = (operations) => {
     operations.forEach(op => {
       switch (op.type) {
         case 'increment':

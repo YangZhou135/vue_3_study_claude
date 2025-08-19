@@ -110,7 +110,7 @@ watch(count, (val) => {
 }, { flush: 'post' })
 
 // 手动防抖
-let debounceTimer: number
+let debounceTimer
 watch(delayedInput, (val) => {
   clearTimeout(debounceTimer)
   debounceTimer = setTimeout(() => {
@@ -307,7 +307,7 @@ watch(asyncSearch, async (newVal, oldVal, onCleanup) => {
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, reactive, watch, watchEffect, onBeforeUnmount } from 'vue'
 
 // 基础响应式数据
@@ -333,24 +333,19 @@ const apiStatus = ref('就绪')
 // 停止侦听器示例
 const autoStopCount = ref(0)
 const manualCount = ref(0)
-let manualWatcher: (() => void) | null = null
+let manualWatcher = null
 
 // 异步搜索示例
 const asyncSearch = ref('')
-const searchResults = ref<Array<{id: number, name: string}>>([])
+const searchResults = ref([])
 const searchStatus = ref('就绪')
 
 // 日志系统
-interface WatchLog {
-  id: number
-  timestamp: string
-  message: string
-}
 
-const watchLogs = ref<WatchLog[]>([])
+const watchLogs = ref([])
 let logId = 0
 
-const addLog = (message: string) => {
+const addLog = (message) => {
   watchLogs.value.push({
     id: logId++,
     timestamp: new Date().toLocaleTimeString(),
@@ -378,7 +373,7 @@ const addArrayItem = () => {
 }
 
 // Mock API调用
-const mockApiCall = (keyword: string, signal: AbortSignal): Promise<Array<{id: number, name: string}>> => {
+const mockApiCall = (keyword, signal) => {
   return new Promise((resolve, reject) => {
     const timeout = setTimeout(() => {
       const results = [
@@ -423,7 +418,7 @@ watch(deepObject, (val) => {
 }, { deep: true })
 
 // 防抖示例
-let debounceTimer: number
+let debounceTimer
 watch(delayedInput, (val) => {
   clearTimeout(debounceTimer)
   debounceTimer = setTimeout(() => {
@@ -500,7 +495,7 @@ watch(asyncSearch, async (newVal, oldVal, onCleanup) => {
     searchStatus.value = '搜索完成'
     addLog(`搜索 "${newVal}" 完成，找到 ${results.length} 个结果`)
   } catch (error) {
-    if ((error as Error).name === 'AbortError') {
+    if (error.name === 'AbortError') {
       addLog('搜索被取消')
     } else {
       searchStatus.value = '搜索失败'

@@ -206,12 +206,12 @@ state = { count: 1 }  // ❌ 会丢失响应性</pre>
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, reactive } from 'vue'
 
 // Ref示例
-const count = ref<number>(0)
-const message = ref<string>('Hello Vue3')
+const count = ref(0)
+const message = ref('Hello Vue3')
 
 const increment = () => {
   count.value++
@@ -222,13 +222,8 @@ const changeMessage = () => {
 }
 
 // Reactive示例
-interface User {
-  name: string
-  age: number
-  email: string
-}
 
-const user = reactive<User>({
+const user = reactive({
   name: '张三',
   age: 25,
   email: 'zhangsan@example.com'

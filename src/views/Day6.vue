@@ -44,16 +44,10 @@
 <pre>// stores/user.ts
 import { defineStore } from 'pinia'
 
-interface User {
-  id: number
-  name: string
-  email: string
-  role: string
-}
 
 export const useUserStore = defineStore('user', {
   state: () => ({
-    user: null as User | null,
+    user: null as User ,
     token: '',
     isLoading: false
   }),
@@ -65,7 +59,7 @@ export const useUserStore = defineStore('user', {
   },
   
   actions: {
-    async login(email: string, password: string) {
+    async login(email, password) {
       this.isLoading = true
       try {
         // 模拟API调用
@@ -175,7 +169,7 @@ export const useCounterStore = defineStore('counter', () => {
     count.value--
   }
   
-  const incrementBy = (amount: number) => {
+  const incrementBy = (amount) => {
     count.value += amount
   }
   
@@ -289,7 +283,7 @@ watch(() => counterStore.count, (newCount, oldCount) => {
             <h3>持久化插件</h3>
             <div class="code-example">
 <pre>// 自定义持久化插件
-function persistencePlugin(context: PiniaPluginContext) {
+function persistencePlugin(context) {
   const { store } = context
   
   // 从localStorage恢复状态
@@ -344,7 +338,7 @@ pinia.use(persistencePlugin)</pre>
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from 'vue'
 import { useUserStore } from '@/stores/user'
 import { useCartStore } from '@/stores/cart'
@@ -379,7 +373,7 @@ const products = ref([
 
 // 通知系统
 const notificationMessage = ref('')
-const notificationType = ref<'info' | 'success' | 'warning' | 'error'>('info')
+const notificationType = ref('info')
 
 const addNotification = () => {
   if (notificationMessage.value.trim()) {

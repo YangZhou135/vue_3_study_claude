@@ -13,16 +13,11 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, inject, onMounted, onBeforeUnmount } from 'vue'
 
-interface EventBus {
-  emit: (event: string, data?: any) => void
-  on: (event: string, callback: Function) => void
-  off: (event: string, callback: Function) => void
-}
 
-const eventBus = inject<EventBus>('eventBus')
+const eventBus = inject('eventBus')
 
 const message = ref('')
 const messageCount = ref(0)
@@ -52,7 +47,7 @@ const broadcastMessage = () => {
   }
 }
 
-const handleMessageFromA = (data: any) => {
+const handleMessageFromA = (data) => {
   receivedMessage.value = `来自A组件: ${data.content} (${data.timestamp})`
 }
 

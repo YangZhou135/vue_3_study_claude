@@ -1,12 +1,8 @@
-import { ref, watch, Ref } from 'vue'
+import { ref, watch } from 'vue'
 
-export function useLocalStorage<T>(key: string, defaultValue: T): {
-  value: Ref<T>
-  storedValue: Ref<T>
-  clear: () => void
-} {
+export function useLocalStorage(key, defaultValue) {
   // 从localStorage读取初始值
-  const readFromStorage = (): T => {
+  const readFromStorage = () => {
     try {
       const item = localStorage.getItem(key)
       return item ? JSON.parse(item) : defaultValue
@@ -17,7 +13,7 @@ export function useLocalStorage<T>(key: string, defaultValue: T): {
   }
   
   // 写入localStorage
-  const writeToStorage = (value: T): void => {
+  const writeToStorage = (value) => {
     try {
       localStorage.setItem(key, JSON.stringify(value))
     } catch (error) {
@@ -26,8 +22,8 @@ export function useLocalStorage<T>(key: string, defaultValue: T): {
   }
   
   // 响应式值
-  const value = ref<T>(defaultValue)
-  const storedValue = ref<T>(readFromStorage())
+  const value = ref(defaultValue)
+  const storedValue = ref(readFromStorage())
   
   // 监听value变化并同步到localStorage
   watch(value, (newValue) => {
@@ -36,7 +32,7 @@ export function useLocalStorage<T>(key: string, defaultValue: T): {
   }, { deep: true })
   
   // 监听localStorage变化 (其他标签页修改)
-  const handleStorageChange = (e: StorageEvent) => {
+  const handleStorageChange = (e) => {
     if (e.key === key && e.newValue !== null) {
       try {
         const newValue = JSON.parse(e.newValue)

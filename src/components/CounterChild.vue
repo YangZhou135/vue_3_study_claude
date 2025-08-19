@@ -9,7 +9,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from 'vue'
 
 const count = ref(0)
@@ -28,7 +28,7 @@ defineExpose({
   reset: () => {
     count.value = 0
   },
-  setValue: (val: number) => {
+  setValue: (val) => {
     count.value = val
   },
   increment,

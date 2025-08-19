@@ -140,7 +140,7 @@ onUpdated(() => {
             <h3>自动清理资源</h3>
             <p>当组件卸载时，定时器会自动清理，防止内存泄漏。</p>
             <div class="code-example">
-<pre>let intervalId: number | null = null
+<pre>let intervalId  = null
 
 const startTimer = () => {
   intervalId = setInterval(() => {
@@ -273,7 +273,7 @@ onServerPrefetch(async () => {
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { 
   ref, computed, 
   onBeforeMount, onMounted, 
@@ -292,16 +292,11 @@ const hasError = ref(false)
 const errorMessage = ref('')
 
 // 生命周期日志
-interface LifecycleLog {
-  id: number
-  timestamp: string
-  message: string
-}
 
-const lifecycleLogs = ref<LifecycleLog[]>([])
+const lifecycleLogs = ref([])
 let logId = 0
 
-const addLog = (message: string) => {
+const addLog = (message) => {
   lifecycleLogs.value.push({
     id: logId++,
     timestamp: new Date().toLocaleTimeString(),
@@ -325,7 +320,7 @@ const statusClass = computed(() => {
 })
 
 // 定时器管理
-let intervalId: number | null = null
+let intervalId  = null
 
 const startTimer = () => {
   if (!intervalId) {
@@ -364,7 +359,7 @@ const triggerError = () => {
     throw new Error('这是一个测试错误')
   } catch (error) {
     hasError.value = true
-    errorMessage.value = (error as Error).message
+    errorMessage.value = (error ).message
   }
 }
 

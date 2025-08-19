@@ -55,19 +55,12 @@ const parentData = reactive({
   theme: 'light'
 })
 
-const handleUsernameUpdate = (newName: string) => {
+const handleUsernameUpdate = (newName) => {
   parentData.username = newName
 }
 
 // 子组件 UserCard.vue
 &lt;script setup lang="ts"&gt;
-interface Props {
-  user: {
-    username: string
-    theme: string
-  }
-  isPremium?: boolean
-}
 
 // 定义props
 const props = withDefaults(defineProps&lt;Props&gt;(), {
@@ -76,8 +69,8 @@ const props = withDefaults(defineProps&lt;Props&gt;(), {
 
 // 定义emits
 const emit = defineEmits&lt;{
-  'update-username': [name: string]
-  'send-message': [content: string]
+  'update-username': [name]
+  'send-message': [content]
   'toggle-premium': []
 }&gt;()
 
@@ -200,7 +193,7 @@ const count = ref(0)
 defineExpose({
   getValue: () => count.value,
   reset: () => count.value = 0,
-  setValue: (val: number) => count.value = val
+  setValue: (val) => count.value = val
 })
 &lt;/script&gt;</pre>
             </div>
@@ -234,30 +227,27 @@ defineExpose({
           <div class="card">
             <h3>事件总线代码</h3>
             <div class="code-example">
-<pre>// eventBus.ts
+<pre>// eventBus.js
 import { ref } from 'vue'
 
-export interface EventBus {
-  emit: (event: string, data?: any) => void
-  on: (event: string, callback: Function) => void
-  off: (event: string, callback: Function) => void
-}
-
-class SimpleEventBus implements EventBus {
-  private events: Map&lt;string, Function[]&gt; = new Map()
+// 简单事件总线实现
+class SimpleEventBus {
+  constructor() {
+    this.events = new Map()
+  }
   
-  emit(event: string, data?: any) {
+  emit(event, data) {
     const callbacks = this.events.get(event) || []
     callbacks.forEach(callback => callback(data))
   }
   
-  on(event: string, callback: Function) {
+  on(event, callback) {
     const callbacks = this.events.get(event) || []
     callbacks.push(callback)
     this.events.set(event, callbacks)
   }
   
-  off(event: string, callback: Function) {
+  off(event, callback) {
     const callbacks = this.events.get(event) || []
     const index = callbacks.indexOf(callback)
     if (index > -1) callbacks.splice(index, 1)
@@ -298,7 +288,7 @@ export const eventBus = new SimpleEventBus()</pre>
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, reactive, provide, onMounted, onBeforeUnmount } from 'vue'
 import UserCard from '@/components/UserCard.vue'
 import ThemeChild from '@/components/ThemeChild.vue'
@@ -317,11 +307,11 @@ const parentData = reactive({
 const isPremium = ref(false)
 const messageCount = ref(0)
 
-const handleUsernameUpdate = (newName: string) => {
+const handleUsernameUpdate = (newName) => {
   parentData.username = newName
 }
 
-const handleMessage = (content: string) => {
+const handleMessage = (content) => {
   messageCount.value++
   console.log('收到消息:', content)
 }
@@ -331,24 +321,15 @@ const togglePremium = () => {
 }
 
 // 2. Provide/Inject示例
-interface Theme {
-  name: string
-  primaryColor: string
-  backgroundColor: string
-}
 
-interface Settings {
-  language: string
-  timezone: string
-}
 
-const globalTheme = reactive<Theme>({
+const globalTheme = reactive({
   name: 'light',
   primaryColor: '#007bff',
   backgroundColor: '#ffffff'
 })
 
-const globalSettings = reactive<Settings>({
+const globalSettings = reactive({
   language: 'zh-CN',
   timezone: 'Asia/Shanghai'
 })
@@ -377,8 +358,8 @@ const changeLanguage = () => {
 // 3. Template Refs示例
 const counterRef = ref()
 const formRef = ref()
-const counterValue = ref<number | null>(null)
-const formData = ref<any>(null)
+const counterValue = ref(null)
+const formData = ref(null)
 
 const getCounterValue = () => {
   counterValue.value = counterRef.value?.getValue()
@@ -408,31 +389,28 @@ const getFormData = () => {
 }
 
 // 4. 事件总线示例
-interface EventLog {
-  id: number
-  timestamp: string
-  message: string
-}
 
-const eventLogs = ref<EventLog[]>([])
+const eventLogs = ref([])
 let logId = 0
 
 // 简单事件总线实现
 class SimpleEventBus {
-  private events: Map<string, Function[]> = new Map()
+  constructor() {
+    this.events = new Map()
+  }
   
-  emit(event: string, data?: any) {
+  emit(event, data) {
     const callbacks = this.events.get(event) || []
     callbacks.forEach(callback => callback(data))
   }
   
-  on(event: string, callback: Function) {
+  on(event, callback) {
     const callbacks = this.events.get(event) || []
     callbacks.push(callback)
     this.events.set(event, callbacks)
   }
   
-  off(event: string, callback: Function) {
+  off(event, callback) {
     const callbacks = this.events.get(event) || []
     const index = callbacks.indexOf(callback)
     if (index > -1) callbacks.splice(index, 1)
@@ -444,7 +422,7 @@ const eventBus = new SimpleEventBus()
 // 提供事件总线
 provide('eventBus', eventBus)
 
-const addEventLog = (message: string) => {
+const addEventLog = (message) => {
   eventLogs.value.push({
     id: logId++,
     timestamp: new Date().toLocaleTimeString(),
@@ -457,7 +435,7 @@ const addEventLog = (message: string) => {
 }
 
 // 监听全局事件
-const handleGlobalEvent = (data: any) => {
+const handleGlobalEvent = (data) => {
   addEventLog(`全局事件: ${JSON.stringify(data)}`)
 }
 

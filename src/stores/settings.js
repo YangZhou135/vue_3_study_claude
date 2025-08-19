@@ -1,20 +1,6 @@
 import { defineStore } from 'pinia'
 
-export type Theme = 'light' | 'dark' | 'auto'
-export type Language = 'zh-CN' | 'en-US' | 'ja-JP'
-
-export interface Settings {
-  theme: Theme
-  language: Language
-  notifications: boolean
-  autoSave: boolean
-  fontSize: number
-  sidebarCollapsed: boolean
-  showLineNumbers: boolean
-  wordWrap: boolean
-}
-
-const DEFAULT_SETTINGS: Settings = {
+const DEFAULT_SETTINGS = {
   theme: 'light',
   language: 'zh-CN',
   notifications: true,
@@ -28,7 +14,7 @@ const DEFAULT_SETTINGS: Settings = {
 // 持久化辅助函数
 const STORAGE_KEY = 'vue3-study-settings'
 
-const loadFromStorage = (): Partial<Settings> => {
+const loadFromStorage = () => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
     return stored ? JSON.parse(stored) : {}
@@ -38,7 +24,7 @@ const loadFromStorage = (): Partial<Settings> => {
   }
 }
 
-const saveToStorage = (settings: Settings) => {
+const saveToStorage = (settings) => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
   } catch (error) {
@@ -47,7 +33,7 @@ const saveToStorage = (settings: Settings) => {
 }
 
 export const useSettingsStore = defineStore('settings', {
-  state: (): Settings => {
+  state: () => {
     // 从localStorage恢复设置，如果失败则使用默认值
     const stored = loadFromStorage()
     return { ...DEFAULT_SETTINGS, ...stored }
@@ -78,7 +64,7 @@ export const useSettingsStore = defineStore('settings', {
     
     isDefaultSettings: (state) => {
       return Object.keys(DEFAULT_SETTINGS).every(
-        key => state[key as keyof Settings] === DEFAULT_SETTINGS[key as keyof Settings]
+        key => state[key] === DEFAULT_SETTINGS[key]
       )
     },
     
@@ -89,7 +75,7 @@ export const useSettingsStore = defineStore('settings', {
   },
   
   actions: {
-    updateTheme(theme: Theme) {
+    updateTheme(theme) {
       this.theme = theme
       this.persistSettings()
       
@@ -97,7 +83,7 @@ export const useSettingsStore = defineStore('settings', {
       this.applyTheme()
     },
     
-    updateLanguage(language: Language) {
+    updateLanguage(language) {
       this.language = language
       this.persistSettings()
       
@@ -115,7 +101,7 @@ export const useSettingsStore = defineStore('settings', {
       this.persistSettings()
     },
     
-    updateFontSize(size: number) {
+    updateFontSize(size) {
       this.fontSize = Math.max(8, Math.min(32, size)) // 限制范围
       this.persistSettings()
       this.applyFontSize()
@@ -137,7 +123,7 @@ export const useSettingsStore = defineStore('settings', {
     },
     
     // 批量更新设置
-    updateSettings(updates: Partial<Settings>) {
+    updateSettings(updates) {
       Object.assign(this, updates)
       this.persistSettings()
       this.applySettings()
@@ -151,20 +137,20 @@ export const useSettingsStore = defineStore('settings', {
     },
     
     // 导入设置
-    importSettings(settings: Partial<Settings>) {
+    importSettings(settings) {
       // 验证设置的有效性
       const validatedSettings = this.validateSettings(settings)
       this.updateSettings(validatedSettings)
     },
     
     // 导出设置
-    exportSettings(): string {
+    exportSettings() {
       return JSON.stringify(this.exportableSettings, null, 2)
     },
     
     // 私有方法
-    validateSettings(settings: Partial<Settings>): Partial<Settings> {
-      const validated: Partial<Settings> = {}
+    validateSettings(settings) {
+      const validated = {}
       
       if (settings.theme && ['light', 'dark', 'auto'].includes(settings.theme)) {
         validated.theme = settings.theme

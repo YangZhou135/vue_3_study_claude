@@ -1,20 +1,9 @@
 import { defineStore } from 'pinia'
 import { useNotificationStore } from './notification'
 
-export interface Product {
-  id: number
-  name: string
-  price: number
-  stock: number
-}
-
-export interface CartItem extends Product {
-  quantity: number
-}
-
 export const useCartStore = defineStore('cart', {
   state: () => ({
-    items: [] as CartItem[]
+    items: []
   }),
   
   getters: {
@@ -24,7 +13,7 @@ export const useCartStore = defineStore('cart', {
     
     isEmpty: (state) => state.items.length === 0,
     
-    getItemQuantity: (state) => (productId: number) => {
+    getItemQuantity: (state) => (productId) => {
       const item = state.items.find(item => item.id === productId)
       return item ? item.quantity : 0
     },
@@ -37,7 +26,7 @@ export const useCartStore = defineStore('cart', {
   },
   
   actions: {
-    addItem(product: Product) {
+    addItem(product) {
       const notificationStore = useNotificationStore()
       
       if (product.stock <= 0) {
@@ -63,7 +52,7 @@ export const useCartStore = defineStore('cart', {
       }
     },
     
-    removeItem(productId: number) {
+    removeItem(productId) {
       const itemIndex = this.items.findIndex(item => item.id === productId)
       
       if (itemIndex > -1) {
@@ -75,7 +64,7 @@ export const useCartStore = defineStore('cart', {
       }
     },
     
-    updateQuantity(productId: number, quantity: number) {
+    updateQuantity(productId, quantity) {
       const item = this.items.find(item => item.id === productId)
       
       if (item) {
@@ -90,7 +79,7 @@ export const useCartStore = defineStore('cart', {
       }
     },
     
-    incrementQuantity(productId: number) {
+    incrementQuantity(productId) {
       const item = this.items.find(item => item.id === productId)
       
       if (item && item.quantity < item.stock) {
@@ -101,7 +90,7 @@ export const useCartStore = defineStore('cart', {
       }
     },
     
-    decrementQuantity(productId: number) {
+    decrementQuantity(productId) {
       const item = this.items.find(item => item.id === productId)
       
       if (item) {

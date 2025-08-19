@@ -1,19 +1,8 @@
 import { defineStore } from 'pinia'
 
-export type NotificationType = 'info' | 'success' | 'warning' | 'error'
-
-export interface Notification {
-  id: string
-  message: string
-  type: NotificationType
-  timestamp: Date
-  duration?: number
-  persistent?: boolean
-}
-
 export const useNotificationStore = defineStore('notification', {
   state: () => ({
-    notifications: [] as Notification[],
+    notifications: [],
     maxNotifications: 5,
     defaultDuration: 5000
   }),
@@ -23,7 +12,7 @@ export const useNotificationStore = defineStore('notification', {
     
     hasNotifications: (state) => state.notifications.length > 0,
     
-    notificationsByType: (state) => (type: NotificationType) => 
+    notificationsByType: (state) => (type) => 
       state.notifications.filter(n => n.type === type),
     
     latestNotification: (state) => 
@@ -35,11 +24,11 @@ export const useNotificationStore = defineStore('notification', {
   
   actions: {
     addNotification(
-      message: string, 
-      type: NotificationType = 'info',
-      options: { duration?: number, persistent?: boolean } = {}
+      message, 
+      type = 'info',
+      options = {}
     ) {
-      const notification: Notification = {
+      const notification = {
         id: `notification-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
         message,
         type,
@@ -65,7 +54,7 @@ export const useNotificationStore = defineStore('notification', {
       return notification.id
     },
     
-    removeNotification(id: string) {
+    removeNotification(id) {
       const index = this.notifications.findIndex(n => n.id === id)
       if (index > -1) {
         this.notifications.splice(index, 1)
@@ -76,22 +65,22 @@ export const useNotificationStore = defineStore('notification', {
       this.notifications = []
     },
     
-    clearByType(type: NotificationType) {
+    clearByType(type) {
       this.notifications = this.notifications.filter(n => n.type !== type)
     },
     
-    markAsRead(id: string) {
+    markAsRead(id) {
       // 在实际应用中，这里可能会标记通知为已读
       // 这里简单地移除通知
       this.removeNotification(id)
     },
     
     // 快捷方法
-    success(message: string, options?: { duration?: number, persistent?: boolean }) {
+    success(message, options) {
       return this.addNotification(message, 'success', options)
     },
     
-    error(message: string, options?: { duration?: number, persistent?: boolean }) {
+    error(message, options) {
       return this.addNotification(message, 'error', { 
         duration: 0, // 错误消息默认不自动消失
         persistent: true,
@@ -99,17 +88,17 @@ export const useNotificationStore = defineStore('notification', {
       })
     },
     
-    warning(message: string, options?: { duration?: number, persistent?: boolean }) {
+    warning(message, options) {
       return this.addNotification(message, 'warning', options)
     },
     
-    info(message: string, options?: { duration?: number, persistent?: boolean }) {
+    info(message, options) {
       return this.addNotification(message, 'info', options)
     },
     
     // 批量添加
-    addMultiple(notifications: Array<{ message: string, type: NotificationType }>) {
-      const ids: string[] = []
+    addMultiple(notifications) {
+      const ids = []
       notifications.forEach(({ message, type }) => {
         const id = this.addNotification(message, type)
         ids.push(id)
@@ -118,10 +107,7 @@ export const useNotificationStore = defineStore('notification', {
     },
     
     // 更新设置
-    updateSettings(settings: { 
-      maxNotifications?: number, 
-      defaultDuration?: number 
-    }) {
+    updateSettings(settings) {
       if (settings.maxNotifications !== undefined) {
         this.maxNotifications = Math.max(1, settings.maxNotifications)
         

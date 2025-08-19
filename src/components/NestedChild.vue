@@ -9,28 +9,19 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { inject, computed } from 'vue'
 
-interface Theme {
-  name: string
-  primaryColor: string
-  backgroundColor: string
-}
 
-interface Settings {
-  language: string
-  timezone: string
-}
 
 // 注入祖先组件提供的数据
-const theme = inject<Theme>('theme', {
+const theme = inject('theme', {
   name: 'default',
   primaryColor: '#000',
   backgroundColor: '#fff'
 })
 
-const settings = inject<Settings>('settings', {
+const settings = inject('settings', {
   language: 'zh-CN',
   timezone: 'Asia/Shanghai'
 })

@@ -5,9 +5,9 @@ export function useMouse() {
   const y = ref(0)
   const isMoving = ref(false)
   
-  let moveTimer: number
+  let moveTimer
   
-  const update = (event: MouseEvent) => {
+  const update = (event) => {
     x.value = event.pageX
     y.value = event.pageY
     isMoving.value = true

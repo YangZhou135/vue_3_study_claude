@@ -8,22 +8,13 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { inject, computed } from 'vue'
 
-interface Theme {
-  name: string
-  primaryColor: string
-  backgroundColor: string
-}
 
-interface Settings {
-  language: string
-  timezone: string
-}
 
-const theme = inject<Theme>('theme')
-const settings = inject<Settings>('settings')
+const theme = inject('theme')
+const settings = inject('settings')
 
 const themeStyles = computed(() => ({
   backgroundColor: theme?.backgroundColor || '#fff',

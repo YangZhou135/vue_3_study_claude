@@ -35,18 +35,11 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref } from 'vue'
 
-interface LearningDay {
-  id: number
-  title: string
-  description: string
-  topics: string[]
-  route: string
-}
 
-const learningPlan = ref<LearningDay[]>([
+const learningPlan = ref([
   {
     id: 1,
     title: 'Day 1 - Composition API基础',

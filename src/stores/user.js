@@ -1,20 +1,8 @@
 import { defineStore } from 'pinia'
 import { useNotificationStore } from './notification'
 
-interface User {
-  id: number
-  name: string
-  email: string
-  role: string
-}
-
-interface LoginResponse {
-  user: User
-  token: string
-}
-
 // 模拟登录API
-const mockLogin = (email: string, password: string): Promise<LoginResponse> => {
+const mockLogin = (email, password) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (email === 'admin@example.com' && password === '123456') {
@@ -46,7 +34,7 @@ const mockLogin = (email: string, password: string): Promise<LoginResponse> => {
 
 export const useUserStore = defineStore('user', {
   state: () => ({
-    user: null as User | null,
+    user: null,
     token: '',
     isLoading: false
   }),
@@ -59,7 +47,7 @@ export const useUserStore = defineStore('user', {
   },
   
   actions: {
-    async login(email: string, password: string) {
+    async login(email, password) {
       this.isLoading = true
       const notificationStore = useNotificationStore()
       
@@ -88,7 +76,7 @@ export const useUserStore = defineStore('user', {
       notificationStore.addNotification(`${userName} 已退出登录`, 'info')
     },
     
-    updateProfile(updates: Partial<User>) {
+    updateProfile(updates) {
       if (this.user) {
         this.user = { ...this.user, ...updates }
         const notificationStore = useNotificationStore()

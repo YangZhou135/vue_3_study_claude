@@ -29,34 +29,24 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { ref, reactive } from 'vue'
 
-interface FormData {
-  name: string
-  email: string
-  age: number | null
-}
 
-interface FormErrors {
-  name?: string
-  email?: string
-  age?: string
-}
 
-const formData = reactive<FormData>({
+const formData = reactive({
   name: '',
   email: '',
   age: null
 })
 
-const errors = reactive<FormErrors>({})
-const isValid = ref<boolean | null>(null)
+const errors = reactive({})
+const isValid = ref(null)
 
-const validateForm = (): boolean => {
+const validateForm = () => {
   // 清空之前的错误
   Object.keys(errors).forEach(key => {
-    delete errors[key as keyof FormErrors]
+    delete errors[key]
   })
   
   let valid = true
@@ -102,7 +92,7 @@ const clearForm = () => {
   formData.email = ''
   formData.age = null
   Object.keys(errors).forEach(key => {
-    delete errors[key as keyof FormErrors]
+    delete errors[key]
   })
   isValid.value = null
 }

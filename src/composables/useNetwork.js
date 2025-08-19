@@ -9,9 +9,9 @@ export function useNetwork() {
     isOnline.value = navigator.onLine
     
     // 检查Network Information API支持
-    const connection = (navigator as any).connection || 
-                      (navigator as any).mozConnection || 
-                      (navigator as any).webkitConnection
+    const connection = navigator.connection || 
+                      navigator.mozConnection || 
+                      navigator.webkitConnection
     
     if (connection) {
       effectiveType.value = connection.effectiveType || '未知'
